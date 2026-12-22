@@ -1,0 +1,39 @@
+{
+  "name": "@meadow-cobrowsing/cli",
+  "version": "0.1.0",
+  "description": "Meadow CLI for pairing Firefox, checking session status, and installing AI plugins",
+  "license": "MIT",
+  "homepage": "https://github.com/devberry-m/meadow#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devberry-m/meadow.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/devberry-m/meadow/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "meadow": "./dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-plugin-template.mjs"
+  },
+  "dependencies": {
+    "@meadow-cobrowsing/daemon": "0.1.0",
+    "@meadow-cobrowsing/mcp": "0.1.0",
+    "@meadow-cobrowsing/protocol": "0.1.0"
+  }
+}

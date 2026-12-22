@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Feed fixture</title>
+    <style>
+      body { margin: 0; font-family: sans-serif; }
+      article { height: 420px; border-bottom: 1px solid #ccc; padding: 10px; box-sizing: border-box; }
+      article img.pic { width: 320px; height: 240px; object-fit: cover; display: block; }
+      img.avatar { width: 40px; height: 40px; border-radius: 50%; }
+    </style>
+  </head>
+  <body>
+    <h1>Feed fixture</h1>
+    <main id="feed"></main>
+    <script>
+      // A virtualised infinite feed, like social timelines: posts are appended as you approach the
+      // bottom and removed once they are far above the viewport.
+      // ?cross=1 serves pictures from another origin (localhost vs 127.0.0.1) to exercise
+      // cross-origin pixel access. Post 4 shows post 2's file at another size (same picture, same
+      // identity); post 6 is a "repost" of post 3: same pixels under a different URL.
+      const params = new URLSearchParams(location.search);
+      const imgOrigin = params.has("cross") ? location.origin.replace("127.0.0.1", "localhost") : location.origin;
+      const total = Number(params.get("total") ?? 14);
+      const feed = document.getElementById("feed");
+      let next = 1;
+      function addPost() {
+        if (next > total) return false;
+        const n = next++;
+        const seed = n === 4 ? 2 : n === 6 ? 3 : n;
+        const size = n === 4 ? "w=800&h=600" : n === 6 ? "w=800&h=600&repost=1" : "w=640&h=480";
+        const article = document.createElement("article");
+        article.dataset.post = String(n);
+        article.innerHTML = `
+          <img class="avatar" src="${imgOrigin}/img/${900 + n}.png?w=400&h=400" alt="avatar">
+          <h2><a href="/post/${n}">Post number ${n}</a></h2>
+          <a href="/post/${n}"><img class="pic" src="${imgOrigin}/img/${seed}.png?${size}" alt="${n % 3 === 0 ? "a red kite over hills" : ""}"></a>
+          <p class="caption">Caption for post ${n}</p>`;
+        feed.appendChild(article);
+        return true;
+      }
+      for (let i = 0; i < 3; i++) addPost();
+      addEventListener("scroll", () => {
+        if (innerHeight + scrollY > document.body.scrollHeight - 600) {
+          setTimeout(() => { addPost(); addPost(); }, 120);
+        }
+        for (const article of Array.from(feed.children)) {
+          if (article.getBoundingClientRect().bottom < -2500) {
+            // keep layout height stable, as virtualised lists do
+            article.style.visibility = "hidden";
+            article.innerHTML = "";
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

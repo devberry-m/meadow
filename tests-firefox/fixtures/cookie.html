@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cookie jar</title>
+  </head>
+  <body>
+    <h1>Cookie jar</h1>
+    <p>Stored login: <strong id="who">(none)</strong></p>
+    <script>
+      // ?set=<name> stores a cookie; without it the page only shows what this container already has.
+      const set = new URLSearchParams(location.search).get("set");
+      if (set) document.cookie = "who=" + encodeURIComponent(set) + "; path=/; max-age=3600";
+      const m = /(?:^|; )who=([^;]*)/.exec(document.cookie);
+      document.getElementById("who").textContent = m ? decodeURIComponent(m[1]) : "(none)";
+    </script>
+  </body>
+</html>

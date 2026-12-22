@@ -1,0 +1,40 @@
+{
+  "name": "@meadow-cobrowsing/mcp",
+  "version": "0.1.0",
+  "description": "Meadow Model Context Protocol (MCP) server with automatic daemon startup",
+  "license": "MIT",
+  "homepage": "https://github.com/devberry-m/meadow#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devberry-m/meadow.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/devberry-m/meadow/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "meadow-mcp": "./dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@meadow-cobrowsing/daemon": "0.1.0",
+    "@meadow-cobrowsing/protocol": "0.1.0",
+    "@modelcontextprotocol/sdk": "^1.32.0",
+    "zod": "^3.23.8"
+  }
+}

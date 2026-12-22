@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meadow</title>
+    <link rel="stylesheet" href="sidebar.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-row">
+        <div class="brand">
+          <img src="../icons/meadow.svg" alt="" width="20" height="20" />
+          <span class="brand-name">Meadow</span>
+        </div>
+        <button id="conn-badge" class="badge badge-unpaired" type="button" title="Connection settings">Unpaired</button>
+        <div class="header-actions">
+          <button
+            id="btn-minimize"
+            class="icon-btn"
+            type="button"
+            aria-pressed="false"
+            aria-label="Minimize the panel"
+            title="Minimize"
+          >
+            <span aria-hidden="true">&#x2013;</span>
+          </button>
+          <button
+            id="btn-close"
+            class="icon-btn"
+            type="button"
+            aria-label="Hide the sidebar"
+            title="Hide the sidebar (Alt+Shift+M shows it again)"
+          >
+            <span aria-hidden="true">&#x2715;</span>
+          </button>
+        </div>
+      </div>
+      <nav class="space-switch" aria-label="Container">
+        <button id="space-meadow" class="space-btn" type="button" data-space="meadow" aria-pressed="true">
+          <span class="space-dot space-dot-meadow"></span><span class="space-label">Meadow</span
+          ><span class="space-alert" hidden>!</span>
+        </button>
+        <button id="space-priv" class="space-btn" type="button" data-space="priv" aria-pressed="false">
+          <span class="space-dot space-dot-priv"></span><span class="space-label">Meadow Priv</span
+          ><span class="space-alert" hidden>!</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Always on screen, also when minimized: the pause switch and anything that needs the human. -->
+    <section class="strip" aria-label="Agent control">
+      <button id="btn-container-pause" class="btn" type="button">Pause agent</button>
+      <span class="strip-status">
+        <span id="container-pause-status">Agent can act</span>
+        <span class="strip-sep" aria-hidden="true">&middot;</span>
+        <span id="tabs-summary">0 tabs</span>
+      </span>
+    </section>
+
+    <section id="handoff-section" class="card card-handoff" hidden>
+      <h2>Needs your help</h2>
+      <div id="handoff-list" class="stack"></div>
+    </section>
+
+    <main id="full-content" class="content">
+      <section class="card">
+        <h2>Share a page</h2>
+        <button id="btn-show-current" class="btn btn-primary full-width" type="button">Share this tab</button>
+        <form id="form-open-url" class="inline-form">
+          <input id="input-open-url" type="text" placeholder="or paste a URL" aria-label="URL to open in the container" />
+          <button class="btn" type="submit">Open</button>
+        </form>
+        <p class="hint">
+          Opens in the <span class="space-color">green</span> <span class="space-name">Meadow</span> container, apart
+          from your own logins.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Note to the agent</h2>
+        <form id="form-note" class="inline-form">
+          <input id="input-note" type="text" placeholder="Point something out, or give an instruction" aria-label="Note to the agent" />
+          <button class="btn" type="submit">Send</button>
+        </form>
+        <p id="note-error" class="error-text" hidden></p>
+      </section>
+
+      <section class="card">
+        <div class="row-between">
+          <h2>Tabs</h2>
+          <span id="tabs-count" class="count">0</span>
+        </div>
+        <div id="tabs-list" class="stack"></div>
+      </section>
+
+      <details id="activity-details" class="card">
+        <summary>Activity</summary>
+        <div id="feed-list" class="feed"></div>
+      </details>
+
+      <details id="settings-details" class="card">
+        <summary>Settings</summary>
+        <label class="check">
+          <input id="chk-read-only" type="checkbox" />
+          <span>Look only: the agent may open pages, scroll and read, but not click or type</span>
+        </label>
+        <label class="check">
+          <input id="chk-paced-scrolling" type="checkbox" checked />
+          <span>Scroll social sites at a human pace</span>
+        </label>
+        <label class="check">
+          <input id="chk-allow-localhost" type="checkbox" checked />
+          <span>Agent may open localhost pages</span>
+        </label>
+        <label class="check">
+          <input id="chk-allow-engagement" type="checkbox" />
+          <span>Agent may post and react on social sites</span>
+        </label>
+        <p class="hint">
+          Off: the agent can read and search with your login but cannot like, repost, follow, post or message as you.
+        </p>
+        <div class="row-between">
+          <span class="muted">Sites with saved logins</span>
+          <span id="cookies-count" class="count">0</span>
+        </div>
+        <div id="cookie-domains-list" class="stack"></div>
+        <button id="btn-reset-container" class="btn btn-danger full-width" type="button">
+          <span class="reset-label">Erase all <span class="space-name">Meadow</span> tabs and logins</span>
+          <span class="reset-confirm">Click again to erase everything</span>
+        </button>
+      </details>
+
+      <details id="pairing-details" class="card" open>
+        <summary>Connection</summary>
+        <p class="hint">
+          Connects only to your own computer and shares only tabs in the <span class="space-name">Meadow</span>
+          container.
+        </p>
+        <p id="pairing-space-hint" class="hint" hidden>
+          This container has its own daemon: run <code>meadow pair --space priv</code> as the user whose agents should
+          use it, and paste that token here. Agents of the green Meadow container cannot see or control these tabs.
+        </p>
+        <form id="form-pairing" class="stack">
+          <label class="field">
+            <span>Port</span>
+            <input id="input-port" type="number" min="1024" max="65535" value="43110" />
+          </label>
+          <label class="field">
+            <span>Pairing token</span>
+            <input id="input-token" type="password" placeholder="Paste token from `meadow pair`" autocomplete="off" />
+          </label>
+          <div class="row-gap">
+            <button class="btn btn-primary" type="submit">Save &amp; connect</button>
+            <button id="btn-toggle-enabled" class="btn" type="button">Pause connection</button>
+          </div>
+          <p id="conn-error" class="error-text" hidden></p>
+        </form>
+      </details>
+    </main>
+
+    <script src="sidebar.js"></script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "name": "meadow-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Meadow: Shared, container-isolated Firefox browsing for humans and AI agents",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck -w @meadow-cobrowsing/extension",
+    "build": "npm run build -w @meadow-cobrowsing/protocol && npm run build -w @meadow-cobrowsing/daemon && npm run build -w @meadow-cobrowsing/mcp && npm run build -w @meadow-cobrowsing/cli && npm run typecheck -w @meadow-cobrowsing/extension && npm run build -w @meadow-cobrowsing/extension",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:firefox": "vitest run --config vitest.firefox.config.ts",
+    "lint:ext": "npm run build -w @meadow-cobrowsing/extension && npx web-ext lint --source-dir packages/extension/dist",
+    "pack:ext": "npm run build -w @meadow-cobrowsing/extension && npx web-ext build --source-dir packages/extension/dist --artifacts-dir web-ext-artifacts --overwrite-dest",
+    "pack:source": "node scripts/pack-source.mjs",
+    "sign:ext": "npm run build -w @meadow-cobrowsing/extension && npm run pack:source && web-ext sign --source-dir packages/extension/dist --artifacts-dir web-ext-artifacts --channel unlisted --upload-source-code web-ext-artifacts/meadow-source.tar.gz",
+    "clean": "rm -rf packages/*/dist packages/extension/dist-e2e web-ext-artifacts/*.zip web-ext-artifacts/*.tar.gz",
+    "check:release": "node scripts/check-release.mjs"
+  },
+  "devDependencies": {
+    "@types/firefox-webext-browser": "^120.0.4",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^22.10.0",
+    "@types/ws": "^8.5.13",
+    "esbuild": "^0.28.2",
+    "jsdom": "^29.1.1",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.12",
+    "web-ext": "^10.10.0"
+  }
+}

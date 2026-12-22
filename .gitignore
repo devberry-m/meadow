@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-e2e/
+build/
+web-ext-artifacts/
+*.tsbuildinfo
+
+# Local development & runtime state
+.agents/
+.claude/
+.env
+.env.*
+*.log
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

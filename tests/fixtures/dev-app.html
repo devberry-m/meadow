@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Meadow Dev App Fixture</title>
+  </head>
+  <body>
+    <main>
+      <h1>Checkout Sandbox</h1>
+      <p>Use this local fixture to verify DOM refs, form filling, console logs, and network error capture.</p>
+      <label for="coupon">Coupon Code</label>
+      <input id="coupon" type="text" value="" />
+      <button id="apply-btn" type="button">Apply Coupon</button>
+      <div id="status-banner">Ready</div>
+    </main>
+    <script>
+      document.getElementById("apply-btn").addEventListener("click", () => {
+        const val = document.getElementById("coupon").value;
+        document.getElementById("status-banner").textContent = "Applied: " + val;
+      });
+    </script>
+  </body>
+</html>

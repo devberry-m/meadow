@@ -1,0 +1,15 @@
+{
+  "name": "@meadow-cobrowsing/extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Meadow Firefox WebExtension (Container-isolated shared AI browsing)",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@meadow-cobrowsing/protocol": "0.1.0"
+  }
+}

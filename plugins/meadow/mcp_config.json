@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "meadow": {
+      "command": "meadow-mcp",
+      "args": []
+    }
+  }
+}

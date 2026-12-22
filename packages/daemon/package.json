@@ -1,0 +1,46 @@
+{
+  "name": "@meadow-cobrowsing/daemon",
+  "version": "0.1.0",
+  "description": "Meadow local coordinator daemon (meadowd) bridging Firefox and AI agents",
+  "license": "MIT",
+  "homepage": "https://github.com/devberry-m/meadow#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devberry-m/meadow.git",
+    "directory": "packages/daemon"
+  },
+  "bugs": {
+    "url": "https://github.com/devberry-m/meadow/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "meadowd": "./dist/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@meadow-cobrowsing/protocol": "0.1.0",
+    "ws": "^8.18.0",
+    "zod": "^3.25.28",
+    "zod-to-json-schema": "^3.25.2"
+  }
+}

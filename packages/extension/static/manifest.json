@@ -1,0 +1,52 @@
+{
+  "manifest_version": 2,
+  "name": "Meadow — Shared AI Browsing",
+  "short_name": "Meadow",
+  "version": "0.1.0",
+  "description": "Browse in an isolated Firefox container alongside your AI agents, with desktop notifications and manual handoff for verification challenges.",
+  "author": "Meadow Contributors",
+  "homepage_url": "https://github.com/devberry-m/meadow",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "meadow-cobrowsing@devberry-m.github.io",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": ["websiteContent", "browsingActivity"]
+      }
+    }
+  },
+  "icons": {
+    "48": "icons/meadow.svg",
+    "96": "icons/meadow.svg"
+  },
+  "permissions": [
+    "contextualIdentities",
+    "cookies",
+    "tabs",
+    "webNavigation",
+    "webRequest",
+    "notifications",
+    "menus",
+    "storage",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": true
+  },
+  "browser_action": {
+    "default_icon": "icons/meadow.svg",
+    "default_title": "Open Current URL in Meadow Container"
+  },
+  "sidebar_action": {
+    "default_icon": "icons/meadow.svg",
+    "default_title": "Meadow",
+    "default_panel": "sidebar/sidebar.html"
+  },
+  "commands": {
+    "_execute_sidebar_action": {
+      "suggested_key": { "default": "Alt+Shift+M" },
+      "description": "Show or hide the Meadow sidebar"
+    }
+  }
+}

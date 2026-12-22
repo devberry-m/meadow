@@ -1,0 +1,12 @@
+{
+  "name": "meadow",
+  "author": {
+    "name": "Meadow Contributors",
+    "url": "https://github.com/devberry-m/meadow"
+  },
+  "homepage": "https://github.com/devberry-m/meadow",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/devberry-m/meadow.git"
+  }
+}

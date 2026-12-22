@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+  <head><title>Media fixture</title></head>
+  <body>
+    <h1>Media fixture</h1>
+    <button id="go">Start</button>
+    <div role="slider" tabindex="0" aria-label="Seek slider" aria-valuemin="0" aria-valuemax="212"
+         aria-valuenow="63.5" aria-valuetext="1:03 of 3:32" style="width:200px;height:10px;background:#ccc"></div>
+    <input type="range" min="0" max="10" value="7" aria-label="Volume" />
+    <canvas id="c" width="320" height="180" style="position:absolute;left:-400px"></canvas>
+    <video id="v" title="Canvas clip" muted loop width="320" height="180"></video>
+    <script>
+      // A <video> fed by a canvas stream needs no media file and no codecs.
+      const canvas = document.getElementById("c");
+      const ctx = canvas.getContext("2d");
+      let t = 0;
+      setInterval(() => { ctx.fillStyle = `hsl(${(t += 7) % 360} 80% 50%)`; ctx.fillRect(0, 0, 320, 180); }, 50);
+      const v = document.getElementById("v");
+      v.srcObject = canvas.captureStream(20);
+      v.addEventListener("playing", () => { document.getElementById("go").textContent = "Start (playing)"; });
+      v.play().catch((err) => { document.getElementById("go").textContent = "Start (" + err.name + ")"; });
+      // A hostile page redefining these must not fool the content script (Xray wrappers).
+      Object.defineProperty(v, "paused", { get: () => true });
+      Object.defineProperty(v, "muted", { get: () => false });
+      document.getElementById("go").addEventListener("click", () => { document.title = "clicked"; });
+    </script>
+  </body>
+</html>

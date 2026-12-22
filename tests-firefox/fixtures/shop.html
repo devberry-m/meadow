@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Kite Shop</title>
+    <style>
+      body { font: 16px sans-serif; margin: 20px; }
+      .spacer { height: 2400px; }
+    </style>
+  </head>
+  <body>
+    <h1>Kite Shop</h1>
+    <nav><a href="shop.html?page=about">About us</a> <a href="shop.html?page=contact">Contact</a></nav>
+    <form id="search" onsubmit="return false">
+      <input type="search" id="q" aria-label="Search kites" />
+      <button type="submit" id="go">Search</button>
+    </form>
+    <p id="status">No search yet.</p>
+    <button id="add" type="button">Add to basket</button>
+    <button type="button" disabled>Sold out</button>
+    <p id="basket">Basket: 0 items</p>
+    <h2>About our kites</h2>
+    <div id="text"></div>
+    <div class="spacer"></div>
+    <h2>Checkout</h2>
+    <button id="checkout" type="button">Pay now</button>
+    <p id="paid"></p>
+    <script>
+      const page = new URLSearchParams(location.search).get("page");
+      if (page) document.querySelector("h1").textContent = "Kite Shop: " + page;
+      let count = 0;
+      document.getElementById("add").addEventListener("click", () => {
+        count++;
+        document.getElementById("basket").textContent = "Basket: " + count + " items";
+        // Re-render the button the way frameworks do: the old node is replaced by an identical one.
+        const old = document.getElementById("add");
+        const fresh = old.cloneNode(true);
+        old.replaceWith(fresh);
+        fresh.addEventListener("click", () => {
+          count++;
+          document.getElementById("basket").textContent = "Basket: " + count + " items";
+        });
+      });
+      document.getElementById("search").addEventListener("submit", () => {
+        document.getElementById("status").textContent = "Results for: " + document.getElementById("q").value;
+      });
+      document.getElementById("checkout").addEventListener("click", () => {
+        document.getElementById("paid").textContent = "Thank you!";
+      });
+      const lines = [];
+      for (let i = 1; i <= 220; i++) {
+        lines.push("<p>Paragraph " + i + ": our " + (i === 150 ? "legendary diamond kite" : "kites") + " fly in light wind and pack small for travel.</p>");
+      }
+      document.getElementById("text").innerHTML = lines.join("");
+    </script>
+  </body>
+</html>
